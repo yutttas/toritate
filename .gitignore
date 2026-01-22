@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Firebase (sensitive - add to repo if needed for team)
+# GoogleService-Info.plist
+
+# Node.js
+node_modules/
+
+# Zip files
+*.zip

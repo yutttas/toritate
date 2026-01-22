@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ユーザーの貸し借りデータ
+    // 現在は認証なしでデバイスID（userId）でアクセス制御
+    match /loans/{userId}/userLoans/{loanId} {
+      // すべてのデバイスから読み書き可能（デバイスIDで分離）
+      allow read, write: if true;
+    }
+
+    // ユーザー設定データ
+    match /users/{userId} {
+      // すべてのデバイスから読み書き可能
+      allow read, write: if true;
+    }
+
+    // その他のドキュメントは拒否
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
